@@ -87,9 +87,6 @@ function Index() {
         </div>
         <div className="mx-auto grid min-h-[88vh] max-w-7xl items-center px-4 py-24 md:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur">
-              <ShieldCheck className="h-3.5 w-3.5 text-brand-glow" /> Security · Innovation · Strength
-            </span>
             <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl lg:text-7xl">
               Integrated Security Solutions for{" "}
               <span className="bg-gradient-to-r from-foreground via-brand-glow to-foreground bg-clip-text text-transparent">
