@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, Lightbulb, Handshake, Award, Heart, ArrowRight } from "lucide-react";
 import buildingImg from "@/assets/smart-building.jpg";
-import logo from "@/assets/fortega-logo.png.asset.json";
+import logo from "@/assets/fortega-logo-white.webp.asset.json";
 import { breadcrumbSchema, jsonLd, SITE_URL, socialMeta } from "@/lib/seo/schema";
 
 export const Route = createFileRoute("/about")({
@@ -132,8 +132,8 @@ function AboutPage() {
 
       <section className="border-b border-border bg-ink py-20">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 text-center md:px-8">
-          <div className="overflow-hidden rounded-xl border border-border bg-[#f5f1e8] p-6">
-            <img src={logo.url} alt="Fortega — Security, Innovation, Strength" width={520} height={120} className="h-auto w-[260px] md:w-[420px]" />
+          <div className="overflow-hidden rounded-xl border border-border bg-ink p-6">
+            <img src={logo.url} alt="Fortega — Security, Innovation, Strength" width={1920} height={348} loading="lazy" className="h-auto w-[260px] md:w-[420px]" />
           </div>
           <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Security · Innovation · Strength</p>
         </div>

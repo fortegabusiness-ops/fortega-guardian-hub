@@ -1,5 +1,9 @@
 # Fortega SEO roadmap
 
+## Website logo replacement
+- [x] Replace header, footer, About page and search-engine logo references with the approved transparent white logo; refresh browser icons.
+- [x] Verify logo display on desktop and mobile and confirm clean checks.
+
 ## First Google Search campaign
 - [x] Record assessment-request goal, homeowners/businesses audience and Canada-wide scope; user selected Google Search. Connect Google Ads and select the user-approved account.
 - [x] Record alarm-package focus: CAD $25/month before tax, 60-month term, $0 upfront, specified devices; optional monitoring CAD $19.99/month extra; Canada-wide (owner-stated).

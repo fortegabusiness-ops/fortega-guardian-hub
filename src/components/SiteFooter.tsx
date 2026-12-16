@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin } from "lucide-react";
-import logo from "@/assets/fortega-logo-new.png.asset.json";
+import logo from "@/assets/fortega-logo-white.webp.asset.json";
 import { SERVICES } from "@/lib/seo/services";
 import { PROVINCES } from "@/lib/seo/provinces";
 
@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="flex items-center">
-              <img src={logo.url} alt="Fortega" className="h-10 w-auto" />
+              <img src={logo.url} alt="Fortega" width={1920} height={348} loading="lazy" className="h-10 w-auto" />
             </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               A trusted, technology-driven security partner delivering integrated electronic

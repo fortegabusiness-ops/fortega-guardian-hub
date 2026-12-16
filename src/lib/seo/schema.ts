@@ -1,5 +1,7 @@
+import logo from "@/assets/fortega-logo-white.webp.asset.json";
+
 const SITE_URL = "https://fortega.ca";
-const LOGO_URL = "https://fortega.ca/favicon.ico";
+const LOGO_URL = `${SITE_URL}${logo.url}`;
 /** Google Business Profile listing for Fortega Inc. */
 const GOOGLE_MAPS_URL = "https://www.google.com/maps?cid=2304580937278547264";
 const OG_IMAGE_URL = `${SITE_URL}/__l5e/assets-v1/a45ab0c4-bdca-405e-a26d-d24869130bfc/og-default.jpg`;
