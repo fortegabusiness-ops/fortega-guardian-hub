@@ -135,7 +135,6 @@ function AboutPage() {
           <div className="overflow-hidden rounded-xl border border-border bg-ink p-6">
             <img src={logo.url} alt="Fortega — Security, Innovation, Strength" width={1920} height={348} loading="lazy" className="h-auto w-[260px] md:w-[420px]" />
           </div>
-          <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Security · Innovation · Strength</p>
         </div>
       </section>
     </>
