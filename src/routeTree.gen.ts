@@ -24,6 +24,7 @@ import { Route as SitemapServiceAreasDotxmlRouteImport } from './routes/sitemap-
 import { Route as SitemapServicesDotxmlRouteImport } from './routes/sitemap-services[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VirtualGuardingRouteImport } from './routes/virtual-guarding'
 import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known.api-catalog'
 import { Route as DotwellKnownMtaStsDottxtRouteImport } from './routes/[.]well-known.mta-sts[.]txt'
 import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
@@ -127,6 +128,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VirtualGuardingRoute = VirtualGuardingRouteImport.update({
+  id: '/virtual-guarding',
+  path: '/virtual-guarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotwellKnownApiCatalogRoute = DotwellKnownApiCatalogRouteImport.update({
@@ -289,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/virtual-guarding': typeof VirtualGuardingRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/mta-sts.txt': typeof DotwellKnownMtaStsDottxtRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/virtual-guarding': typeof VirtualGuardingRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/mta-sts.txt': typeof DotwellKnownMtaStsDottxtRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
@@ -375,6 +383,7 @@ export interface FileRoutesById {
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/virtual-guarding': typeof VirtualGuardingRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/.well-known/mta-sts.txt': typeof DotwellKnownMtaStsDottxtRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRoute
@@ -421,6 +430,7 @@ export interface FileRouteTypes {
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/virtual-guarding'
     | '/.well-known/api-catalog'
     | '/.well-known/mta-sts.txt'
     | '/.well-known/oauth-authorization-server'
@@ -464,6 +474,7 @@ export interface FileRouteTypes {
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/virtual-guarding'
     | '/.well-known/api-catalog'
     | '/.well-known/mta-sts.txt'
     | '/.well-known/oauth-authorization-server'
@@ -506,6 +517,7 @@ export interface FileRouteTypes {
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
+    | '/virtual-guarding'
     | '/.well-known/api-catalog'
     | '/.well-known/mta-sts.txt'
     | '/.well-known/oauth-authorization-server'
@@ -551,6 +563,7 @@ export interface RootRouteChildren {
   SitemapServicesDotxmlRoute: typeof SitemapServicesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  VirtualGuardingRoute: typeof VirtualGuardingRoute
   DotwellKnownApiCatalogRoute: typeof DotwellKnownApiCatalogRoute
   DotwellKnownMtaStsDottxtRoute: typeof DotwellKnownMtaStsDottxtRoute
   DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRoute
@@ -679,6 +692,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/virtual-guarding': {
+      id: '/virtual-guarding'
+      path: '/virtual-guarding'
+      fullPath: '/virtual-guarding'
+      preLoaderRoute: typeof VirtualGuardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/api-catalog': {
@@ -931,6 +951,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapServicesDotxmlRoute: SitemapServicesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  VirtualGuardingRoute: VirtualGuardingRoute,
   DotwellKnownApiCatalogRoute: DotwellKnownApiCatalogRoute,
   DotwellKnownMtaStsDottxtRoute: DotwellKnownMtaStsDottxtRoute,
   DotwellKnownOauthAuthorizationServerRoute:

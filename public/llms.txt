@@ -18,6 +18,8 @@ This directory lists public pages, including the owner-authorized community-serv
 - [Home](https://fortega.ca/): Company information, contact details, policies or industry-specific security guidance.
 - [about](https://fortega.ca/about): Company information, contact details, policies or industry-specific security guidance.
 - [contact](https://fortega.ca/contact): Company information, contact details, policies or industry-specific security guidance.
+- [packages / alarm](https://fortega.ca/packages/alarm): Company information, contact details, policies or industry-specific security guidance.
+- [virtual guarding](https://fortega.ca/virtual-guarding): Company information, contact details, policies or industry-specific security guidance.
 - [industries](https://fortega.ca/industries): Company information, contact details, policies or industry-specific security guidance.
 - [privacy](https://fortega.ca/privacy): Company information, contact details, policies or industry-specific security guidance.
 - [terms](https://fortega.ca/terms): Company information, contact details, policies or industry-specific security guidance.

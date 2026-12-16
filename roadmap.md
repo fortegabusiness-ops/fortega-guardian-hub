@@ -1,5 +1,11 @@
 # Fortega SEO roadmap
 
+## Dedicated virtual guarding landing page
+- [x] Create /virtual-guarding for people considering guards, with whole-property planning, an honest comparison, response options and an embedded contact form.
+- [x] Verify desktop and phone layouts, validation, simulated failure/success feedback, service navigation and discovery metadata; 11 enquiry, security and sitemap checks pass. Live email receipt is not verified.
+- [ ] Add requested “up to 80%” savings only after the owner supplies a supporting comparison; owner confirmed none is available yet. Cost comparison remains without an unsupported percentage.
+- [ ] Publish the landing page and connect the guard-alternative ad — awaits separate instruction; no campaigns changed.
+
 ## Website logo replacement
 - [x] Replace header, footer, About page and search-engine logo references with the approved transparent white logo; refresh browser icons.
 - [x] Verify logo display on desktop and mobile and confirm clean checks.
