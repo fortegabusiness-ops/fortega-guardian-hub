@@ -42,6 +42,10 @@ function VirtualGuardingPage() {
         <div className="lg:col-span-7 lg:py-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-glow">An alternative worth considering</p>
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Looking for security guards?<span className="mt-3 block text-brand-glow">Think live virtual guarding.</span></h1>
+          <div className="mt-6 max-w-xl rounded-xl border border-brand-glow/40 bg-brand/10 p-5">
+            <h2 className="font-display text-2xl font-bold text-brand-glow sm:text-3xl">Up to 80% savings vs. on-site security guards</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Potential savings depend on your current guard costs, monitoring hours, equipment and response requirements. Actual savings vary by property and are not guaranteed. Contact us for a site-specific cost comparison.</p>
+          </div>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">You want your property protected, not just another recording to review after an incident. Put live operators behind your cameras, with a plan to act when it matters.</p>
           <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">24/7 monitoring options, voice intervention, incident reporting and appropriate escalation to police or mobile guards. Built around your property, your concerns and your response plan.</p>
           <div className="mt-8 flex flex-wrap gap-3">
