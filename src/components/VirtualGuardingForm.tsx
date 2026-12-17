@@ -66,7 +66,6 @@ export function VirtualGuardingForm() {
             {mutation.isPending ? "Sending your request…" : "Contact Us for a Custom Quote"}<ArrowRight aria-hidden="true" className="h-4 w-4" />
           </button>
           {mutation.isError && <p role="alert" className="text-sm text-destructive sm:col-span-2">Unable to send your request. Please try again or call 1-888-869-1679.</p>}
-          <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">Please do not include sensitive security details. We’ll discuss those directly with you.</p>
         </form>
       )}
       <div className="mt-6 border-t border-border pt-5 text-sm">

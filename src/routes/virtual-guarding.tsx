@@ -50,8 +50,12 @@ function VirtualGuardingPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-glow">A smarter alternative to traditional guards</p>
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Looking for security guards?<span className="mt-3 block text-brand-glow">Think live virtual guarding.</span></h1>
           <div className="mt-6 max-w-xl rounded-xl border border-brand-glow/40 bg-brand/10 p-5">
-            <h2 className="font-display text-2xl font-bold text-brand-glow sm:text-3xl">Up to 80% savings vs. on-site security guards<a href="#savings-note" aria-label="Read savings conditions" className="ml-1 inline-block align-super text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-glow">*</a></h2>
+            <h2 className="font-display text-2xl font-bold text-brand-glow sm:text-3xl">Up to 80% savings vs. on-site security guards<a href="#savings-note" aria-label="Read savings conditions" className="ml-1 inline-block align-super text-sm no-underline focus-visible:outline-2 focus-visible:outline-brand-glow">*</a></h2>
           </div>
+      <div className="mt-5 max-w-xl rounded-xl border border-border bg-surface/60 p-5">
+        <Camera className="mb-3 h-6 w-6 text-brand-glow" aria-hidden="true" />
+        <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-glow">Start with what you have</p><h2 className="mt-3 font-display text-xl font-bold">Existing cameras? Let’s see what they can do.</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">You may not need to start from scratch. We’ll review your existing cameras, connectivity and speaker setup for compatibility, or plan a new installation around your property. Any upgrades depend on the equipment and coverage you need.</p><a href="#contact-us" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-glow underline underline-offset-4">Discuss your camera setup <ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>
+      </div>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">You want your property protected, not just another recording to review after an incident. Put live operators behind your cameras, with a plan to act when it matters.</p>
           <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">24/7 monitoring options, voice intervention, incident reporting and appropriate escalation to police or mobile guards. Built around your property, your concerns and your response plan.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -122,12 +126,7 @@ function VirtualGuardingPage() {
       </div>
     </section>
 
-    <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
-      <div className="grid gap-6 rounded-2xl border border-brand-glow/40 bg-brand/10 p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)]">
-        <Camera className="h-10 w-10 text-brand-glow" aria-hidden="true" />
-        <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-glow">Start with what you have</p><h2 className="mt-3 font-display text-2xl font-bold md:text-3xl">Existing cameras? Let’s see what they can do.</h2><p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">You may not need to start from scratch. We’ll review your existing cameras, connectivity and speaker setup for compatibility, or plan a new installation around your property. Any upgrades depend on the equipment and coverage you need.</p><a href="#contact-us" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-glow underline underline-offset-4">Discuss your camera setup <ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>
-      </div>
-    </section>
+
 
     <section className="bg-ink px-4 py-16 text-center md:py-20">
       <div className="mx-auto max-w-3xl"><h2 className="font-display text-3xl font-bold md:text-4xl">Before you hire guards, compare your options.</h2><p className="mt-5 leading-relaxed text-muted-foreground">Tell us what you need protected. Get a guarding recommendation and a custom quote built around your property.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><a href="#contact-us" className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground">Contact Us <ArrowRight className="h-4 w-4" aria-hidden="true" /></a><a href="tel:+18888691679" className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3.5 text-sm font-semibold"><Phone className="h-4 w-4" aria-hidden="true" />(888) 869-1679</a></div><Link to="/services/$service" params={{ service: "remote" }} className="mt-6 inline-block text-sm text-muted-foreground underline underline-offset-4">Explore our remote guarding service</Link></div>
