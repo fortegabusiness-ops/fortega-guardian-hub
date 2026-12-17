@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthDotmdRouteImport } from './routes/auth[.]md'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -37,6 +38,8 @@ import { Route as LocationReviewIndexRouteImport } from './routes/location-revie
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsCityRouteImport } from './routes/locations.$city'
 import { Route as PackagesAlarmRouteImport } from './routes/packages.alarm'
+import { Route as PortalLoginRouteImport } from './routes/portal.login'
+import { Route as PortalResetPasswordRouteImport } from './routes/portal.reset-password'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -51,11 +54,18 @@ import { Route as LocationsCityServiceRouteImport } from './routes/locations.$ci
 import { Route as LocationsProvinceProvinceRouteImport } from './routes/locations.province.$province'
 import { Route as ServicesServiceIndexRouteImport } from './routes/services.$service.index'
 import { Route as ServicesServiceCityRouteImport } from './routes/services.$service.$city'
+import { Route as AuthenticatedPortalDraftsIndexRouteImport } from './routes/_authenticated/portal.drafts.index'
+import { Route as AuthenticatedPortalDraftsIdRouteImport } from './routes/_authenticated/portal.drafts.$id'
+import { Route as AuthenticatedPortalPreviewIdRouteImport } from './routes/_authenticated/portal.preview.$id'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -198,6 +208,16 @@ const PackagesAlarmRoute = PackagesAlarmRouteImport.update({
   path: '/packages/alarm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalLoginRoute = PortalLoginRouteImport.update({
+  id: '/portal/login',
+  path: '/portal/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalResetPasswordRoute = PortalResetPasswordRouteImport.update({
+  id: '/portal/reset-password',
+  path: '/portal/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
   id: '/resources/',
   path: '/resources/',
@@ -272,6 +292,24 @@ const ServicesServiceCityRoute = ServicesServiceCityRouteImport.update({
   path: '/$city',
   getParentRoute: () => ServicesServiceRoute,
 } as any)
+const AuthenticatedPortalDraftsIndexRoute =
+  AuthenticatedPortalDraftsIndexRouteImport.update({
+    id: '/portal/drafts/',
+    path: '/portal/drafts/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPortalDraftsIdRoute =
+  AuthenticatedPortalDraftsIdRouteImport.update({
+    id: '/portal/drafts/$id',
+    path: '/portal/drafts/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPortalPreviewIdRoute =
+  AuthenticatedPortalPreviewIdRouteImport.update({
+    id: '/portal/preview/$id',
+    path: '/portal/preview/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -304,6 +342,8 @@ export interface FileRoutesByFullPath {
   '/industries/$industry': typeof IndustriesIndustryRoute
   '/locations/$city': typeof LocationsCityRouteWithChildren
   '/packages/alarm': typeof PackagesAlarmRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/services/$service': typeof ServicesServiceRouteWithChildren
   '/blog/': typeof BlogIndexRoute
@@ -322,7 +362,10 @@ export interface FileRoutesByFullPath {
   '/fr/securite/': typeof FrSecuriteIndexRoute
   '/locations/$city/': typeof LocationsCityIndexRoute
   '/services/$service/': typeof ServicesServiceIndexRoute
+  '/portal/drafts/$id': typeof AuthenticatedPortalDraftsIdRoute
+  '/portal/preview/$id': typeof AuthenticatedPortalPreviewIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/portal/drafts/': typeof AuthenticatedPortalDraftsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -347,6 +390,8 @@ export interface FileRoutesByTo {
   '/blog/$': typeof BlogSplatRoute
   '/industries/$industry': typeof IndustriesIndustryRoute
   '/packages/alarm': typeof PackagesAlarmRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/blog': typeof BlogIndexRoute
   '/industries': typeof IndustriesIndexRoute
@@ -364,11 +409,15 @@ export interface FileRoutesByTo {
   '/fr/securite': typeof FrSecuriteIndexRoute
   '/locations/$city': typeof LocationsCityIndexRoute
   '/services/$service': typeof ServicesServiceIndexRoute
+  '/portal/drafts/$id': typeof AuthenticatedPortalDraftsIdRoute
+  '/portal/preview/$id': typeof AuthenticatedPortalPreviewIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/portal/drafts': typeof AuthenticatedPortalDraftsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth.md': typeof AuthDotmdRoute
   '/contact': typeof ContactRoute
@@ -392,6 +441,8 @@ export interface FileRoutesById {
   '/industries/$industry': typeof IndustriesIndustryRoute
   '/locations/$city': typeof LocationsCityRouteWithChildren
   '/packages/alarm': typeof PackagesAlarmRoute
+  '/portal/login': typeof PortalLoginRoute
+  '/portal/reset-password': typeof PortalResetPasswordRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/services/$service': typeof ServicesServiceRouteWithChildren
   '/blog/': typeof BlogIndexRoute
@@ -410,7 +461,10 @@ export interface FileRoutesById {
   '/fr/securite/': typeof FrSecuriteIndexRoute
   '/locations/$city/': typeof LocationsCityIndexRoute
   '/services/$service/': typeof ServicesServiceIndexRoute
+  '/_authenticated/portal/drafts/$id': typeof AuthenticatedPortalDraftsIdRoute
+  '/_authenticated/portal/preview/$id': typeof AuthenticatedPortalPreviewIdRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/_authenticated/portal/drafts/': typeof AuthenticatedPortalDraftsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -439,6 +493,8 @@ export interface FileRouteTypes {
     | '/industries/$industry'
     | '/locations/$city'
     | '/packages/alarm'
+    | '/portal/login'
+    | '/portal/reset-password'
     | '/resources/$slug'
     | '/services/$service'
     | '/blog/'
@@ -457,7 +513,10 @@ export interface FileRouteTypes {
     | '/fr/securite/'
     | '/locations/$city/'
     | '/services/$service/'
+    | '/portal/drafts/$id'
+    | '/portal/preview/$id'
     | '/lovable/email/transactional/preview'
+    | '/portal/drafts/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -482,6 +541,8 @@ export interface FileRouteTypes {
     | '/blog/$'
     | '/industries/$industry'
     | '/packages/alarm'
+    | '/portal/login'
+    | '/portal/reset-password'
     | '/resources/$slug'
     | '/blog'
     | '/industries'
@@ -499,10 +560,14 @@ export interface FileRouteTypes {
     | '/fr/securite'
     | '/locations/$city'
     | '/services/$service'
+    | '/portal/drafts/$id'
+    | '/portal/preview/$id'
     | '/lovable/email/transactional/preview'
+    | '/portal/drafts'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/auth.md'
     | '/contact'
@@ -526,6 +591,8 @@ export interface FileRouteTypes {
     | '/industries/$industry'
     | '/locations/$city'
     | '/packages/alarm'
+    | '/portal/login'
+    | '/portal/reset-password'
     | '/resources/$slug'
     | '/services/$service'
     | '/blog/'
@@ -544,11 +611,15 @@ export interface FileRouteTypes {
     | '/fr/securite/'
     | '/locations/$city/'
     | '/services/$service/'
+    | '/_authenticated/portal/drafts/$id'
+    | '/_authenticated/portal/preview/$id'
     | '/lovable/email/transactional/preview'
+    | '/_authenticated/portal/drafts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthDotmdRoute: typeof AuthDotmdRoute
   ContactRoute: typeof ContactRoute
@@ -572,6 +643,8 @@ export interface RootRouteChildren {
   IndustriesIndustryRoute: typeof IndustriesIndustryRoute
   LocationsCityRoute: typeof LocationsCityRouteWithChildren
   PackagesAlarmRoute: typeof PackagesAlarmRoute
+  PortalLoginRoute: typeof PortalLoginRoute
+  PortalResetPasswordRoute: typeof PortalResetPasswordRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
@@ -594,6 +667,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -785,6 +865,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PackagesAlarmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/login': {
+      id: '/portal/login'
+      path: '/portal/login'
+      fullPath: '/portal/login'
+      preLoaderRoute: typeof PortalLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal/reset-password': {
+      id: '/portal/reset-password'
+      path: '/portal/reset-password'
+      fullPath: '/portal/reset-password'
+      preLoaderRoute: typeof PortalResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources/': {
       id: '/resources/'
       path: '/resources'
@@ -883,6 +977,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesServiceCityRouteImport
       parentRoute: typeof ServicesServiceRoute
     }
+    '/_authenticated/portal/drafts/': {
+      id: '/_authenticated/portal/drafts/'
+      path: '/portal/drafts'
+      fullPath: '/portal/drafts/'
+      preLoaderRoute: typeof AuthenticatedPortalDraftsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal/drafts/$id': {
+      id: '/_authenticated/portal/drafts/$id'
+      path: '/portal/drafts/$id'
+      fullPath: '/portal/drafts/$id'
+      preLoaderRoute: typeof AuthenticatedPortalDraftsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal/preview/$id': {
+      id: '/_authenticated/portal/preview/$id'
+      path: '/portal/preview/$id'
+      fullPath: '/portal/preview/$id'
+      preLoaderRoute: typeof AuthenticatedPortalPreviewIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -892,6 +1007,21 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPortalDraftsIdRoute: typeof AuthenticatedPortalDraftsIdRoute
+  AuthenticatedPortalPreviewIdRoute: typeof AuthenticatedPortalPreviewIdRoute
+  AuthenticatedPortalDraftsIndexRoute: typeof AuthenticatedPortalDraftsIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPortalDraftsIdRoute: AuthenticatedPortalDraftsIdRoute,
+  AuthenticatedPortalPreviewIdRoute: AuthenticatedPortalPreviewIdRoute,
+  AuthenticatedPortalDraftsIndexRoute: AuthenticatedPortalDraftsIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ServicesServiceRouteChildren {
   ServicesServiceCityRoute: typeof ServicesServiceCityRoute
@@ -937,6 +1067,7 @@ const LocationsCityRouteWithChildren = LocationsCityRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthDotmdRoute: AuthDotmdRoute,
   ContactRoute: ContactRoute,
@@ -962,6 +1093,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesIndustryRoute: IndustriesIndustryRoute,
   LocationsCityRoute: LocationsCityRouteWithChildren,
   PackagesAlarmRoute: PackagesAlarmRoute,
+  PortalLoginRoute: PortalLoginRoute,
+  PortalResetPasswordRoute: PortalResetPasswordRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,

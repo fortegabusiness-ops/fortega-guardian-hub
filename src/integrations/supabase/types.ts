@@ -104,6 +104,59 @@ export type Database = {
         }
         Relationships: []
       }
+      portal_owners: {
+        Row: {
+          created_at: string
+          email: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      resource_articles: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          published_at: string | null
+          review: NonNullable<Json>
+          slug: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          review?: NonNullable<Json>
+          slug: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          review?: NonNullable<Json>
+          slug?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string
@@ -163,6 +216,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_portal_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       verify_cron_secret: { Args: { _provided: string }; Returns: boolean }
     }
     Enums: {

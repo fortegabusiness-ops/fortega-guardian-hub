@@ -3,6 +3,15 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { GUIDES, GUIDE_CATEGORIES } from "@/lib/seo/resources";
 import { breadcrumbSchema, jsonLd, SITE_URL, socialMeta } from "@/lib/seo/schema";
 import { clampDescription } from "@/lib/seo/meta";
+// Approved-article hook (self-contained feature in src/lib/articles).
+import { listApprovedArticles } from "@/lib/articles/articles.functions";
+import type { ArticleSummary } from "@/lib/articles/schema";
+
+/** Approved articles first; an approved article replaces the built-in guide at the same address. */
+function withApproved(approved: ArticleSummary[]): ArticleSummary[] {
+  const replaced = new Set(approved.map((item) => item.slug));
+  return [...approved, ...GUIDES.filter((guide) => !replaced.has(guide.slug))];
+}
 
 const URL = `${SITE_URL}/resources`;
 const TITLE = "Security Resources & Guides for Business | Fortega";
@@ -11,7 +20,8 @@ const DESCRIPTION = clampDescription(
 );
 
 export const Route = createFileRoute("/resources/")({
-  head: () => ({
+  loader: async () => ({ approved: await listApprovedArticles() }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: "Commercial Security Guides & Answers | Fortega" },
       { name: "description", content: DESCRIPTION },
@@ -29,7 +39,7 @@ export const Route = createFileRoute("/resources/")({
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "Fortega commercial security guides",
-        itemListElement: GUIDES.map((g, i) => ({
+        itemListElement: withApproved(loaderData?.approved ?? []).map((g, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}/resources/${g.slug}`,
@@ -42,6 +52,7 @@ export const Route = createFileRoute("/resources/")({
 });
 
 function ResourcesIndex() {
+  const guides = withApproved(Route.useLoaderData().approved);
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-border">
@@ -62,7 +73,7 @@ function ResourcesIndex() {
       </section>
 
       {GUIDE_CATEGORIES.map((cat) => {
-        const items = GUIDES.filter((g) => g.category === cat);
+        const items = guides.filter((g) => g.category === cat);
         if (items.length === 0) return null;
         return (
           <section key={cat} className="border-b border-border">

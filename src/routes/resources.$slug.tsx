@@ -4,14 +4,20 @@ import { FAQSection } from "@/components/FAQSection";
 import { GUIDE_BY_SLUG } from "@/lib/seo/resources";
 import { breadcrumbSchema, faqSchema, jsonLd, SITE_URL, socialMeta } from "@/lib/seo/schema";
 import { clampDescription, clampTitle } from "@/lib/seo/meta";
+// Approved-article hook (self-contained feature in src/lib/articles): remove these three imports and the marked lines to detach it.
+import { getApprovedArticle } from "@/lib/articles/articles.functions";
+import { articleHead } from "@/lib/articles/head";
+import { ArticleView } from "@/components/articles/ArticleView";
 
 export const Route = createFileRoute("/resources/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const approved = await getApprovedArticle({ data: { slug: params.slug } }); // approved-article hook
     const guide = GUIDE_BY_SLUG[params.slug];
-    if (!guide) throw notFound();
-    return { guide };
+    if (!approved && !guide) throw notFound();
+    return { guide, approved };
   },
   head: ({ params, loaderData }) => {
+    if (loaderData?.approved) return articleHead(loaderData.approved); // approved-article hook
     const guide = loaderData?.guide ?? GUIDE_BY_SLUG[params.slug];
     if (!guide) return { meta: [{ title: "Guide not found — Fortega" }] };
     const url = `${SITE_URL}/resources/${guide.slug}`;
@@ -65,7 +71,9 @@ export const Route = createFileRoute("/resources/$slug")({
 });
 
 function GuidePage() {
-  const { guide } = Route.useLoaderData();
+  const { guide, approved } = Route.useLoaderData();
+  if (approved) return <ArticleView article={approved.article} updatedAt={approved.updatedAt} />; // approved-article hook
+  if (!guide) return null;
   const related = guide.related
     .map((s) => GUIDE_BY_SLUG[s])
     .filter((g): g is NonNullable<typeof g> => Boolean(g));

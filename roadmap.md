@@ -1,5 +1,11 @@
 # Fortega SEO roadmap
 
+## Private article approval portal
+- [ ] Build /portal/drafts (owner-only, info@fortega.ca, no public sign-in links, hidden from search engines) with preview, approve/publish and unpublish.
+- [ ] Keep the article feature self-contained (own storage, own folders, thin hooks into Resources and its sitemap) so it can be removed without affecting the rest of the site.
+- [ ] Load Article #1 (remote monitoring vs on-site guards, Canadian cost guide) as a draft with sources for owner review.
+- [ ] Approved articles appear under /resources, in the resources sitemap with their publish date, and notify IndexNow engines.
+
 ## Dedicated virtual guarding landing page
 - [x] Refresh hero, move savings conditions to the bottom, add concise guard comparisons and equipment reassurance; enquiry form unchanged. Desktop and phone presentation, footnote/contact links and page width verified; seven enquiry/sitemap tests pass.
 - [x] Create /virtual-guarding for people considering guards, with whole-property planning, an honest comparison, response options and an embedded contact form.

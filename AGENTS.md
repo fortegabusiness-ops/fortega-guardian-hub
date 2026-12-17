@@ -18,3 +18,5 @@
 - Public Locations listings group the community-service inventory by province with crawlable links to its primary overview and service addresses; unrelated deleted legacy URLs remain protected.
 - City detail routing uses an Outlet layout with separate overview and service leaves so their titles, canonical addresses and bodies do not overlap.
 - Contact submission catches setup, sending and failure-log errors server-side and shows only a generic retry/call message; internal configuration and provider errors must never reach visitors.
+- The portal-approved article feature is self-contained: its code lives in src/lib/articles, src/components/articles, the portal routes and its own two tables, and existing pages reach it only through marked "approved-article hook" lines in the Resources pages and resources sitemap; this lets it be changed or removed without touching the rest of the site.
+- Portal access is decided by the portal_owners table through is_portal_owner(), not by the general admin role, and public sign-up stays disabled; this keeps the portal to one owner address even if other accounts exist.
