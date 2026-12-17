@@ -1,9 +1,10 @@
 # Fortega SEO roadmap
 
 ## Dedicated virtual guarding landing page
+- [x] Refresh hero, move savings conditions to the bottom, add concise guard comparisons and equipment reassurance; enquiry form unchanged. Desktop and phone presentation, footnote/contact links and page width verified; seven enquiry/sitemap tests pass.
 - [x] Create /virtual-guarding for people considering guards, with whole-property planning, an honest comparison, response options and an embedded contact form.
 - [x] Verify desktop and phone layouts, validation, simulated failure/success feedback, service navigation and discovery metadata; 11 enquiry, security and sitemap checks pass. Live email receipt is not verified.
-- [ ] Add requested “up to 80%” savings only after the owner supplies a supporting comparison; owner confirmed none is available yet. Cost comparison remains without an unsupported percentage.
+- [ ] Substantiate the owner-requested “up to 80%” savings figure; it is displayed with conditions but supporting comparisons remain unavailable.
 - [ ] Publish the landing page and connect the guard-alternative ad — awaits separate instruction; no campaigns changed.
 
 ## Website logo replacement
