@@ -1,13 +1,20 @@
 # Fortega SEO roadmap
 
+## Automated article pipeline (owner request 2026-12-17)
+- [ ] Twice-monthly automatic run: find Canadian topics for Fortega's services, pick the best, gather sources, write the article, run checks.
+- [ ] Publish automatically when every check passes; otherwise hold as a draft in the portal (owner's choice).
+- [ ] Email info@fortega.ca when an article is published or held.
+- [ ] On publish: notify IndexNow, resubmit sitemaps to Google and Bing, add the article to the AI directory.
+- [ ] Portal page showing run history, topic candidates, pause/resume and "run now".
+
 ## Private article approval portal
 - [x] Built /portal/drafts: owner-only (info@fortega.ca), sign-up closed, no public sign-in links, hidden from search engines; preview on desktop/phone, approve & publish, unpublish. Signed-out, wrong-password, non-owner and owner flows verified in the browser with a temporary test account (since removed).
 - [x] Article feature kept self-contained (src/lib/articles, src/components/articles, portal routes, two tables) with marked hooks in the Resources pages and resources sitemap.
 - [x] Article #1 (remote monitoring vs on-site guards, 2026 Canadian cost guide) loaded as a draft with six recorded sources; figures are Ontario published prices only.
 - [x] Approved articles appear under /resources and in the resources sitemap with their own date; IndexNow is notified from fortega.ca. Verified publish and unpublish in preview.
-- [ ] Owner's first sign-in: uses the "First time here" link to receive a password-setup email at info@fortega.ca; email delivery not verified.
-- [ ] Publish the site so the portal works at fortega.ca/portal/drafts — awaits instruction.
-- [ ] Google and Bing sitemap resubmission after the first article is approved; add approved articles with new addresses to the AI directory (llms.txt).
+- [x] Owner signed in to the portal and published Article #1 on 2026-12-17.
+- [x] Site published; portal works at fortega.ca/portal/drafts.
+- [x] Google and Bing sitemaps resubmitted after Article #1; empty service-areas sitemap removed and both engines re-read the index without errors.
 
 ## Dedicated virtual guarding landing page
 - [x] Refresh hero, move savings conditions to the bottom, add concise guard comparisons and equipment reassurance; enquiry form unchanged. Desktop and phone presentation, footnote/contact links and page width verified; seven enquiry/sitemap tests pass.
