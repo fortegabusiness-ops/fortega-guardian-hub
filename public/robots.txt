@@ -60,7 +60,6 @@ Sitemap: https://fortega.ca/sitemap.xml
 Sitemap: https://fortega.ca/sitemap-core.xml
 Sitemap: https://fortega.ca/sitemap-services.xml
 Sitemap: https://fortega.ca/sitemap-locations.xml
-Sitemap: https://fortega.ca/sitemap-service-areas.xml
 Sitemap: https://fortega.ca/sitemap-resources.xml
 Sitemap: https://fortega.ca/sitemap-fr.xml
 Sitemap: https://fortega.ca/sitemap-communities.xml

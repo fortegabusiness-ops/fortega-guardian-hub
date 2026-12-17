@@ -10,7 +10,7 @@ Province and building-type guidance is not evidence of a completed local install
 ## Public page directory
 
 This directory lists public pages, including the owner-authorized community-service collection.
-- [XML sitemap index](https://fortega.ca/sitemap.xml): All seven public sitemap sections.
+- [XML sitemap index](https://fortega.ca/sitemap.xml): All six public sitemap sections.
 - [Crawler instructions](https://fortega.ca/robots.txt): Search and AI crawler access instructions.
 
 ## Company and industries
@@ -294,10 +294,6 @@ This directory lists public pages, including the owner-authorized community-serv
 - [locations / uranium city](https://fortega.ca/locations/uranium-city): Community or province security planning information.
 - [locations / watson lake](https://fortega.ca/locations/watson-lake): Community or province security planning information.
 - [locations / whitehorse](https://fortega.ca/locations/whitehorse): Community or province security planning information.
-
-## Service and city pages
-
-
 
 ## Resources
 

@@ -15,20 +15,19 @@ Province and building-type guidance is not evidence of a completed local install
 ## Public page directory
 
 This directory lists public pages, including the owner-authorized community-service collection.
-- [XML sitemap index](https://fortega.ca/sitemap.xml): All seven public sitemap sections.
+- [XML sitemap index](https://fortega.ca/sitemap.xml): All six public sitemap sections.
 - [Crawler instructions](https://fortega.ca/robots.txt): Search and AI crawler access instructions.
 `;
 
 const headings: Record<string, string> = {
   core: "Company and industries", services: "Services", locations: "Locations",
-  "service-areas": "Service and city pages", resources: "Resources",
+  resources: "Resources",
   fr: "French pages", communities: "Community service pages",
 };
 const descriptions: Record<string, string> = {
   core: "Company information, contact details, policies or industry-specific security guidance.",
   services: "Service overview and security project planning.",
   locations: "Community or province security planning information.",
-  "service-areas": "Service-specific security planning for this community.",
   resources: "Security planning guide and related questions.",
   fr: "French-language security planning for Quebec.",
   communities: "Community-specific service topic, building-type guidance and project questions.",

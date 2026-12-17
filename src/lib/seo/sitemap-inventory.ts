@@ -22,7 +22,6 @@ export const SITEMAP_GROUPS = {
     ...PROVINCES.map((province) => ({ path: `/locations/province/${province.slug}` })),
     ...OVERVIEW_CITIES.map((city) => ({ path: `/locations/${city.slug}` })),
   ],
-  "service-areas": [],
   resources: [
     { path: "/resources" },
     ...GUIDES.map((guide) => ({ path: `/resources/${guide.slug}` })),

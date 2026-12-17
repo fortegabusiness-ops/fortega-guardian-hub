@@ -21,7 +21,6 @@ import { Route as SitemapCoreDotxmlRouteImport } from './routes/sitemap-core[.]x
 import { Route as SitemapFrDotxmlRouteImport } from './routes/sitemap-fr[.]xml'
 import { Route as SitemapLocationsDotxmlRouteImport } from './routes/sitemap-locations[.]xml'
 import { Route as SitemapResourcesDotxmlRouteImport } from './routes/sitemap-resources[.]xml'
-import { Route as SitemapServiceAreasDotxmlRouteImport } from './routes/sitemap-service-areas[.]xml'
 import { Route as SitemapServicesDotxmlRouteImport } from './routes/sitemap-services[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -119,12 +118,6 @@ const SitemapResourcesDotxmlRoute = SitemapResourcesDotxmlRouteImport.update({
   path: '/sitemap-resources.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapServiceAreasDotxmlRoute =
-  SitemapServiceAreasDotxmlRouteImport.update({
-    id: '/sitemap-service-areas.xml',
-    path: '/sitemap-service-areas.xml',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const SitemapServicesDotxmlRoute = SitemapServicesDotxmlRouteImport.update({
   id: '/sitemap-services.xml',
   path: '/sitemap-services.xml',
@@ -329,7 +322,6 @@ export interface FileRoutesByFullPath {
   '/sitemap-fr.xml': typeof SitemapFrDotxmlRoute
   '/sitemap-locations.xml': typeof SitemapLocationsDotxmlRoute
   '/sitemap-resources.xml': typeof SitemapResourcesDotxmlRoute
-  '/sitemap-service-areas.xml': typeof SitemapServiceAreasDotxmlRoute
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -378,7 +370,6 @@ export interface FileRoutesByTo {
   '/sitemap-fr.xml': typeof SitemapFrDotxmlRoute
   '/sitemap-locations.xml': typeof SitemapLocationsDotxmlRoute
   '/sitemap-resources.xml': typeof SitemapResourcesDotxmlRoute
-  '/sitemap-service-areas.xml': typeof SitemapServiceAreasDotxmlRoute
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -428,7 +419,6 @@ export interface FileRoutesById {
   '/sitemap-fr.xml': typeof SitemapFrDotxmlRoute
   '/sitemap-locations.xml': typeof SitemapLocationsDotxmlRoute
   '/sitemap-resources.xml': typeof SitemapResourcesDotxmlRoute
-  '/sitemap-service-areas.xml': typeof SitemapServiceAreasDotxmlRoute
   '/sitemap-services.xml': typeof SitemapServicesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
@@ -480,7 +470,6 @@ export interface FileRouteTypes {
     | '/sitemap-fr.xml'
     | '/sitemap-locations.xml'
     | '/sitemap-resources.xml'
-    | '/sitemap-service-areas.xml'
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
@@ -529,7 +518,6 @@ export interface FileRouteTypes {
     | '/sitemap-fr.xml'
     | '/sitemap-locations.xml'
     | '/sitemap-resources.xml'
-    | '/sitemap-service-areas.xml'
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
@@ -578,7 +566,6 @@ export interface FileRouteTypes {
     | '/sitemap-fr.xml'
     | '/sitemap-locations.xml'
     | '/sitemap-resources.xml'
-    | '/sitemap-service-areas.xml'
     | '/sitemap-services.xml'
     | '/sitemap.xml'
     | '/terms'
@@ -630,7 +617,6 @@ export interface RootRouteChildren {
   SitemapFrDotxmlRoute: typeof SitemapFrDotxmlRoute
   SitemapLocationsDotxmlRoute: typeof SitemapLocationsDotxmlRoute
   SitemapResourcesDotxmlRoute: typeof SitemapResourcesDotxmlRoute
-  SitemapServiceAreasDotxmlRoute: typeof SitemapServiceAreasDotxmlRoute
   SitemapServicesDotxmlRoute: typeof SitemapServicesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -744,13 +730,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap-resources.xml'
       fullPath: '/sitemap-resources.xml'
       preLoaderRoute: typeof SitemapResourcesDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap-service-areas.xml': {
-      id: '/sitemap-service-areas.xml'
-      path: '/sitemap-service-areas.xml'
-      fullPath: '/sitemap-service-areas.xml'
-      preLoaderRoute: typeof SitemapServiceAreasDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-services.xml': {
@@ -1078,7 +1057,6 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapFrDotxmlRoute: SitemapFrDotxmlRoute,
   SitemapLocationsDotxmlRoute: SitemapLocationsDotxmlRoute,
   SitemapResourcesDotxmlRoute: SitemapResourcesDotxmlRoute,
-  SitemapServiceAreasDotxmlRoute: SitemapServiceAreasDotxmlRoute,
   SitemapServicesDotxmlRoute: SitemapServicesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,

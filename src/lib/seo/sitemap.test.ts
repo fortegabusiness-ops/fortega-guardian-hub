@@ -48,7 +48,8 @@ describe("whole-site public discovery inventory", () => {
     assert.equal((await sitemapIndexXml(SITEMAP_CHILDREN).text()).includes("<lastmod>"), false);
   });
   test("uses the primary domain and escapes XML locations", async () => {
-    assert.equal(SITEMAP_CHILDREN.length, 7);
+    assert.equal(SITEMAP_CHILDREN.length, 6);
+    assert.equal(Object.values(SITEMAP_GROUPS).every((group) => group.length > 0), true);
     const xml = await sitemapXml([{ path: "/resources?first=1&second=2" }]).text();
     assert.equal(xml.includes("https://fortega.ca/resources?first=1&amp;second=2"), true);
   });
