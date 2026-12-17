@@ -45,6 +45,8 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
 import { Route as DotwellKnownMcpServerCardDotjsonRouteImport } from './routes/[.]well-known.mcp.server-card[.]json'
+import { Route as AuthenticatedPortalAutomationRouteImport } from './routes/_authenticated/portal.automation'
+import { Route as ApiPublicArticlePipelineRouteImport } from './routes/api/public/article-pipeline'
 import { Route as FrSecuriteIndexRouteImport } from './routes/fr.securite.index'
 import { Route as FrSecuriteCityRouteImport } from './routes/fr.securite.$city'
 import { Route as LocationReviewCityServiceRouteImport } from './routes/location-review.$city.$service'
@@ -243,6 +245,18 @@ const DotwellKnownMcpServerCardDotjsonRoute =
     path: '/.well-known/mcp/server-card.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedPortalAutomationRoute =
+  AuthenticatedPortalAutomationRouteImport.update({
+    id: '/portal/automation',
+    path: '/portal/automation',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicArticlePipelineRoute =
+  ApiPublicArticlePipelineRouteImport.update({
+    id: '/api/public/article-pipeline',
+    path: '/api/public/article-pipeline',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FrSecuriteIndexRoute = FrSecuriteIndexRouteImport.update({
   id: '/fr/securite/',
   path: '/fr/securite/',
@@ -346,6 +360,8 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/portal/automation': typeof AuthenticatedPortalAutomationRoute
+  '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -392,6 +408,8 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/portal/automation': typeof AuthenticatedPortalAutomationRoute
+  '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -443,6 +461,8 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
+  '/_authenticated/portal/automation': typeof AuthenticatedPortalAutomationRoute
+  '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -494,6 +514,8 @@ export interface FileRouteTypes {
     | '/services/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/mcp/server-card.json'
+    | '/portal/automation'
+    | '/api/public/article-pipeline'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -540,6 +562,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/mcp/server-card.json'
+    | '/portal/automation'
+    | '/api/public/article-pipeline'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -590,6 +614,8 @@ export interface FileRouteTypes {
     | '/services/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/mcp/server-card.json'
+    | '/_authenticated/portal/automation'
+    | '/api/public/article-pipeline'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -639,6 +665,7 @@ export interface RootRouteChildren {
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   DotwellKnownMcpServerCardDotjsonRoute: typeof DotwellKnownMcpServerCardDotjsonRoute
+  ApiPublicArticlePipelineRoute: typeof ApiPublicArticlePipelineRoute
   FrSecuriteCityRoute: typeof FrSecuriteCityRoute
   LocationReviewCityServiceRoute: typeof LocationReviewCityServiceRoute
   LocationsProvinceProvinceRoute: typeof LocationsProvinceProvinceRoute
@@ -900,6 +927,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotwellKnownMcpServerCardDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/portal/automation': {
+      id: '/_authenticated/portal/automation'
+      path: '/portal/automation'
+      fullPath: '/portal/automation'
+      preLoaderRoute: typeof AuthenticatedPortalAutomationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/article-pipeline': {
+      id: '/api/public/article-pipeline'
+      path: '/api/public/article-pipeline'
+      fullPath: '/api/public/article-pipeline'
+      preLoaderRoute: typeof ApiPublicArticlePipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/securite/': {
       id: '/fr/securite/'
       path: '/fr/securite'
@@ -988,12 +1029,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPortalAutomationRoute: typeof AuthenticatedPortalAutomationRoute
   AuthenticatedPortalDraftsIdRoute: typeof AuthenticatedPortalDraftsIdRoute
   AuthenticatedPortalPreviewIdRoute: typeof AuthenticatedPortalPreviewIdRoute
   AuthenticatedPortalDraftsIndexRoute: typeof AuthenticatedPortalDraftsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPortalAutomationRoute: AuthenticatedPortalAutomationRoute,
   AuthenticatedPortalDraftsIdRoute: AuthenticatedPortalDraftsIdRoute,
   AuthenticatedPortalPreviewIdRoute: AuthenticatedPortalPreviewIdRoute,
   AuthenticatedPortalDraftsIndexRoute: AuthenticatedPortalDraftsIndexRoute,
@@ -1082,6 +1125,7 @@ const rootRouteChildren: RootRouteChildren = {
   DotwellKnownAgentSkillsIndexDotjsonRoute:
     DotwellKnownAgentSkillsIndexDotjsonRoute,
   DotwellKnownMcpServerCardDotjsonRoute: DotwellKnownMcpServerCardDotjsonRoute,
+  ApiPublicArticlePipelineRoute: ApiPublicArticlePipelineRoute,
   FrSecuriteCityRoute: FrSecuriteCityRoute,
   LocationReviewCityServiceRoute: LocationReviewCityServiceRoute,
   LocationsProvinceProvinceRoute: LocationsProvinceProvinceRoute,

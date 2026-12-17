@@ -14,6 +14,77 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_pipeline_runs: {
+        Row: {
+          article_id: string | null
+          attempts: number
+          created_at: string
+          data: NonNullable<Json>
+          error: string | null
+          hold_for_review: boolean
+          id: string
+          outcome: string | null
+          status: string
+          trigger: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          article_id?: string | null
+          attempts?: number
+          created_at?: string
+          data?: NonNullable<Json>
+          error?: string | null
+          hold_for_review?: boolean
+          id?: string
+          outcome?: string | null
+          status?: string
+          trigger?: string
+          updated_at?: string
+        }
+        Update: {
+          article_id?: string | null
+          attempts?: number
+          created_at?: string
+          data?: NonNullable<Json>
+          error?: string | null
+          hold_for_review?: boolean
+          id?: string
+          outcome?: string | null
+          status?: string
+          trigger?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      article_pipeline_state: {
+        Row: {
+          enabled: boolean
+          id: number
+          lease_until: string | null
+          paused_reason: string | null
+          publish_mode: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          id?: number
+          lease_until?: string | null
+          paused_reason?: string | null
+          publish_mode?: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          id?: number
+          lease_until?: string | null
+          paused_reason?: string | null
+          publish_mode?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string

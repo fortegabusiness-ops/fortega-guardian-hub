@@ -41,9 +41,13 @@ function PortalDrafts() {
           <h1 className="mt-2 font-display text-3xl font-bold text-foreground">Article approvals</h1>
           <p className="mt-2 text-sm text-muted-foreground">Nothing here is visible to visitors or search engines until you approve it.</p>
         </div>
-        <button type="button" onClick={() => void signOut()} className={`${portalGhostButton} shrink-0`}>
-          <LogOut className="h-4 w-4" /> Sign out
-        </button>
+        <div className="flex shrink-0 flex-wrap justify-end gap-2">
+          {/* automated-article hook */}
+          <Link to="/portal/automation" className={portalGhostButton}>Automation</Link>
+          <button type="button" onClick={() => void signOut()} className={portalGhostButton}>
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        </div>
       </div>
 
       {articles.isError ? (

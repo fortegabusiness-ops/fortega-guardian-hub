@@ -1,11 +1,13 @@
 # Fortega SEO roadmap
 
 ## Automated article pipeline (owner request 2026-12-17)
-- [ ] Twice-monthly automatic run: find Canadian topics for Fortega's services, pick the best, gather sources, write the article, run checks.
-- [ ] Publish automatically when every check passes; otherwise hold as a draft in the portal (owner's choice).
-- [ ] Email info@fortega.ca when an article is published or held.
-- [ ] On publish: notify IndexNow, resubmit sitemaps to Google and Bing, add the article to the AI directory.
-- [ ] Portal page showing run history, topic candidates, pause/resume and "run now".
+- [x] Twice-monthly automatic run (2nd and 16th): gathers Google Search Console and Canadian web signals, picks the best new topic, reads Canadian sources, writes and checks the article. Two full test runs completed (one from a script, one from the portal page), both held for review.
+- [x] Publishes automatically only when every check passes, including figures matched word for word to sources and three on-topic sources; otherwise holds the draft. Preview-address runs never publish. Rules covered by tests.
+- [x] Emails info@fortega.ca when an article is published, held or a run stops; a send was confirmed in the email log.
+- [x] On publish: IndexNow, Google sitemap resubmission, Bing sitemap and address submission. Written but not yet exercised, because no test article was published.
+- [x] Portal page /portal/automation: schedule on/off, automatic or review-first publishing, run now, run history and topics considered. Verified on desktop and phone width.
+- [ ] Confirm the scheduled visit completes on the published site on the next run day; if the scheduler disconnects early, steps repeat on the next hourly visit.
+- [ ] Not included: Semrush search-volume data in the automated topic choice; approved articles in the AI directory file (llms.txt).
 
 ## Private article approval portal
 - [x] Built /portal/drafts: owner-only (info@fortega.ca), sign-up closed, no public sign-in links, hidden from search engines; preview on desktop/phone, approve & publish, unpublish. Signed-out, wrong-password, non-owner and owner flows verified in the browser with a temporary test account (since removed).
