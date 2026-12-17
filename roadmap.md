@@ -1,10 +1,13 @@
 # Fortega SEO roadmap
 
 ## Private article approval portal
-- [ ] Build /portal/drafts (owner-only, info@fortega.ca, no public sign-in links, hidden from search engines) with preview, approve/publish and unpublish.
-- [ ] Keep the article feature self-contained (own storage, own folders, thin hooks into Resources and its sitemap) so it can be removed without affecting the rest of the site.
-- [ ] Load Article #1 (remote monitoring vs on-site guards, Canadian cost guide) as a draft with sources for owner review.
-- [ ] Approved articles appear under /resources, in the resources sitemap with their publish date, and notify IndexNow engines.
+- [x] Built /portal/drafts: owner-only (info@fortega.ca), sign-up closed, no public sign-in links, hidden from search engines; preview on desktop/phone, approve & publish, unpublish. Signed-out, wrong-password, non-owner and owner flows verified in the browser with a temporary test account (since removed).
+- [x] Article feature kept self-contained (src/lib/articles, src/components/articles, portal routes, two tables) with marked hooks in the Resources pages and resources sitemap.
+- [x] Article #1 (remote monitoring vs on-site guards, 2026 Canadian cost guide) loaded as a draft with six recorded sources; figures are Ontario published prices only.
+- [x] Approved articles appear under /resources and in the resources sitemap with their own date; IndexNow is notified from fortega.ca. Verified publish and unpublish in preview.
+- [ ] Owner's first sign-in: uses the "First time here" link to receive a password-setup email at info@fortega.ca; email delivery not verified.
+- [ ] Publish the site so the portal works at fortega.ca/portal/drafts — awaits instruction.
+- [ ] Google and Bing sitemap resubmission after the first article is approved; add approved articles with new addresses to the AI directory (llms.txt).
 
 ## Dedicated virtual guarding landing page
 - [x] Refresh hero, move savings conditions to the bottom, add concise guard comparisons and equipment reassurance; enquiry form unchanged. Desktop and phone presentation, footnote/contact links and page width verified; seven enquiry/sitemap tests pass.
