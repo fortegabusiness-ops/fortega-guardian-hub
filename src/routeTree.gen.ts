@@ -49,6 +49,7 @@ import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './route
 import { Route as DotwellKnownMcpServerCardDotjsonRouteImport } from './routes/[.]well-known.mcp.server-card[.]json'
 import { Route as AuthenticatedPortalAutomationRouteImport } from './routes/_authenticated/portal.automation'
 import { Route as ApiPublicArticlePipelineRouteImport } from './routes/api/public/article-pipeline'
+import { Route as ApiPublicGoogleLeadFormRouteImport } from './routes/api/public/google-lead-form'
 import { Route as FrSecuriteIndexRouteImport } from './routes/fr.securite.index'
 import { Route as FrSecuriteCityRouteImport } from './routes/fr.securite.$city'
 import { Route as LocationReviewCityServiceRouteImport } from './routes/location-review.$city.$service'
@@ -269,6 +270,11 @@ const ApiPublicArticlePipelineRoute =
     path: '/api/public/article-pipeline',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicGoogleLeadFormRoute = ApiPublicGoogleLeadFormRouteImport.update({
+  id: '/api/public/google-lead-form',
+  path: '/api/public/google-lead-form',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrSecuriteIndexRoute = FrSecuriteIndexRouteImport.update({
   id: '/fr/securite/',
   path: '/fr/securite/',
@@ -376,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/portal/automation': typeof AuthenticatedPortalAutomationRoute
   '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
+  '/api/public/google-lead-form': typeof ApiPublicGoogleLeadFormRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -426,6 +433,7 @@ export interface FileRoutesByTo {
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/portal/automation': typeof AuthenticatedPortalAutomationRoute
   '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
+  '/api/public/google-lead-form': typeof ApiPublicGoogleLeadFormRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/.well-known/mcp/server-card.json': typeof DotwellKnownMcpServerCardDotjsonRoute
   '/_authenticated/portal/automation': typeof AuthenticatedPortalAutomationRoute
   '/api/public/article-pipeline': typeof ApiPublicArticlePipelineRoute
+  '/api/public/google-lead-form': typeof ApiPublicGoogleLeadFormRoute
   '/fr/securite/$city': typeof FrSecuriteCityRoute
   '/location-review/$city/$service': typeof LocationReviewCityServiceRoute
   '/locations/$city/$service': typeof LocationsCityServiceRoute
@@ -536,6 +545,7 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/portal/automation'
     | '/api/public/article-pipeline'
+    | '/api/public/google-lead-form'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -586,6 +596,7 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/portal/automation'
     | '/api/public/article-pipeline'
+    | '/api/public/google-lead-form'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -640,6 +651,7 @@ export interface FileRouteTypes {
     | '/.well-known/mcp/server-card.json'
     | '/_authenticated/portal/automation'
     | '/api/public/article-pipeline'
+    | '/api/public/google-lead-form'
     | '/fr/securite/$city'
     | '/location-review/$city/$service'
     | '/locations/$city/$service'
@@ -692,6 +704,7 @@ export interface RootRouteChildren {
   DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   DotwellKnownMcpServerCardDotjsonRoute: typeof DotwellKnownMcpServerCardDotjsonRoute
   ApiPublicArticlePipelineRoute: typeof ApiPublicArticlePipelineRoute
+  ApiPublicGoogleLeadFormRoute: typeof ApiPublicGoogleLeadFormRoute
   FrSecuriteCityRoute: typeof FrSecuriteCityRoute
   LocationReviewCityServiceRoute: typeof LocationReviewCityServiceRoute
   LocationsProvinceProvinceRoute: typeof LocationsProvinceProvinceRoute
@@ -981,6 +994,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicArticlePipelineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/google-lead-form': {
+      id: '/api/public/google-lead-form'
+      path: '/api/public/google-lead-form'
+      fullPath: '/api/public/google-lead-form'
+      preLoaderRoute: typeof ApiPublicGoogleLeadFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/securite/': {
       id: '/fr/securite/'
       path: '/fr/securite'
@@ -1168,6 +1188,7 @@ const rootRouteChildren: RootRouteChildren = {
     DotwellKnownAgentSkillsIndexDotjsonRoute,
   DotwellKnownMcpServerCardDotjsonRoute: DotwellKnownMcpServerCardDotjsonRoute,
   ApiPublicArticlePipelineRoute: ApiPublicArticlePipelineRoute,
+  ApiPublicGoogleLeadFormRoute: ApiPublicGoogleLeadFormRoute,
   FrSecuriteCityRoute: FrSecuriteCityRoute,
   LocationReviewCityServiceRoute: LocationReviewCityServiceRoute,
   LocationsProvinceProvinceRoute: LocationsProvinceProvinceRoute,
