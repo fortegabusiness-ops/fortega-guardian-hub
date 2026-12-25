@@ -57,6 +57,12 @@ export function trackCommercialLeadConversion(): void {
   window.gtag("event", "conversion", { send_to: COMMERCIAL_LEAD_SEND_TO });
 }
 
+// Behaviour event for Google Analytics only; never a Google Ads conversion.
+export function trackEvent(name: string, params: Record<string, unknown> = {}): void {
+  if (typeof window === "undefined" || !window.gtag || !measurementId) return;
+  window.gtag("event", name, { ...params, send_to: measurementId });
+}
+
 export function trackPageView(path: string): void {
   if (typeof window === "undefined" || !window.gtag || !measurementId) return;
   window.gtag("event", "page_view", {

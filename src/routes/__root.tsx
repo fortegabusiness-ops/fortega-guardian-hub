@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initAnalytics, trackPageView } from "@/lib/analytics";
+import { useAdPageTracking } from "@/hooks/use-ad-page-tracking";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WebMcpProvider } from "@/components/WebMcpProvider";
@@ -143,6 +144,8 @@ function RootComponent() {
   useEffect(() => {
     trackPageView(location.pathname + location.searchStr);
   }, [location.pathname, location.searchStr]);
+
+  useAdPageTracking(location.pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

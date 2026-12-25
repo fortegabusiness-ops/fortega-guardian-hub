@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.ad_form_send_failed": {
+      "event_schema_version": 1,
+      "description": "A valid enquiry on an ad landing page could not be sent and the visitor saw the retry message.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "enum": [
+              "commercial_cctv",
+              "commercial_access_control",
+              "virtual_guarding",
+              "alarm_package"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "type": "object"
+      }
+    },
+    "project.ad_form_started": {
+      "event_schema_version": 1,
+      "description": "A visitor first focused a field in the enquiry form on an ad landing page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "enum": [
+              "commercial_cctv",
+              "commercial_access_control",
+              "virtual_guarding",
+              "alarm_package"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "type": "object"
+      }
+    },
+    "project.ad_form_validation_failed": {
+      "event_schema_version": 1,
+      "description": "A visitor pressed send on an ad landing page enquiry form but one or more fields were missing or invalid.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "Comma-separated names of the fields that failed, never their values.",
+            "type": "string"
+          },
+          "page": {
+            "enum": [
+              "commercial_cctv",
+              "commercial_access_control",
+              "virtual_guarding",
+              "alarm_package"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "fields"
+        ],
+        "type": "object"
+      }
+    },
+    "project.ad_lead_submitted": {
+      "event_schema_version": 1,
+      "description": "An enquiry on an ad landing page was sent successfully.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "enum": [
+              "commercial_cctv",
+              "commercial_access_control",
+              "virtual_guarding",
+              "alarm_package"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

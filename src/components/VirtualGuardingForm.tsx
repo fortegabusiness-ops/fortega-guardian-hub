@@ -1,31 +1,49 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { trackCommercialLeadConversion } from "@/lib/analytics";
+import { trackAdEvent } from "@/lib/ad-tracking";
 import { virtualGuardingContactData, virtualGuardingEnquirySchema } from "@/lib/virtual-guarding";
 
 export function VirtualGuardingForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
   useEffect(() => { setReady(true); }, []);
+  const started = useRef(false);
   const submit = useServerFn(submitContact);
   const mutation = useMutation({
     mutationFn: submit,
     onSuccess: () => {
       window.gtag?.("event", "generate_lead", { lead_source: "virtual_guarding_landing_page" });
       trackCommercialLeadConversion();
+      window.__lovableEvents?.track?.("project.ad_lead_submitted", { page: "virtual_guarding" });
+    },
+    onError: () => {
+      trackAdEvent("virtual_guarding", "ad_form_send_error");
+      window.__lovableEvents?.track?.("project.ad_form_send_failed", { page: "virtual_guarding" });
     },
   });
 
+  function onFormFocus() {
+    if (started.current) return;
+    started.current = true;
+    trackAdEvent("virtual_guarding", "ad_form_start");
+    window.__lovableEvents?.track?.("project.ad_form_started", { page: "virtual_guarding" });
+  }
+
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    trackAdEvent("virtual_guarding", "ad_form_submit_attempt");
     const result = virtualGuardingEnquirySchema.safeParse(Object.fromEntries(new FormData(event.currentTarget).entries()));
     if (!result.success) {
       const next: Record<string, string> = {};
       for (const issue of result.error.issues) next[String(issue.path[0])] = issue.message;
       setErrors(next);
+      const fields = Object.keys(next).sort().join(",");
+      trackAdEvent("virtual_guarding", "ad_form_validation_error", { fields });
+      window.__lovableEvents?.track?.("project.ad_form_validation_failed", { page: "virtual_guarding", fields });
       return;
     }
     setErrors({});
@@ -34,7 +52,7 @@ export function VirtualGuardingForm() {
 
   const inputClass = "mt-2 w-full rounded-lg border border-input bg-background px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-brand-glow";
   return (
-    <div id="contact-us" className="scroll-mt-28 rounded-2xl border border-brand-glow/40 bg-surface p-6 shadow-xl sm:p-8">
+    <div id="contact-us" data-track-area="form" className="scroll-mt-28 rounded-2xl border border-brand-glow/40 bg-surface p-6 shadow-xl sm:p-8">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-glow">Let’s talk about your property</p>
       <h2 className="mt-3 font-display text-2xl font-bold">Get your guarding quote</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Tell us what you need protected. We’ll help you compare remote guarding, on-site guards or a combined approach.</p>
@@ -45,7 +63,7 @@ export function VirtualGuardingForm() {
           <p className="mt-2 text-sm text-muted-foreground">A Fortega specialist will contact you about your property and guarding options.</p>
         </div>
       ) : (
-        <form aria-label="Virtual guarding enquiry" onSubmit={onSubmit} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
+        <form aria-label="Virtual guarding enquiry" onSubmit={onSubmit} onFocus={onFormFocus} noValidate className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             { name: "name", label: "Full name", type: "text", max: 100, autocomplete: "name" },
             { name: "phone", label: "Phone", type: "tel", max: 30, autocomplete: "tel" },

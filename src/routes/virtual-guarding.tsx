@@ -43,7 +43,7 @@ const quickComparisons = [
 
 function VirtualGuardingPage() {
   return <>
-    <section className="relative overflow-hidden border-b border-border bg-ink">
+    <section data-track-area="hero" className="relative overflow-hidden border-b border-border bg-ink">
       <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-linear-to-l from-brand/15 to-transparent" />
       <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7 lg:py-4">
@@ -128,7 +128,7 @@ function VirtualGuardingPage() {
 
 
 
-    <section className="bg-ink px-4 py-16 text-center md:py-20">
+    <section data-track-area="closing" className="bg-ink px-4 py-16 text-center md:py-20">
       <div className="mx-auto max-w-3xl"><h2 className="font-display text-3xl font-bold md:text-4xl">Before you hire guards, compare your options.</h2><p className="mt-5 leading-relaxed text-muted-foreground">Tell us what you need protected. Get a guarding recommendation and a custom quote built around your property.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><a href="#contact-us" className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground">Contact Us <ArrowRight className="h-4 w-4" aria-hidden="true" /></a><a href="tel:+18888691679" className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3.5 text-sm font-semibold"><Phone className="h-4 w-4" aria-hidden="true" />(888) 869-1679</a></div><Link to="/services/$service" params={{ service: "remote" }} className="mt-6 inline-block text-sm text-muted-foreground underline underline-offset-4">Explore our remote guarding service</Link></div>
     </section>
     <section aria-label="Savings conditions" className="border-t border-border bg-ink px-4 py-8 md:px-8">

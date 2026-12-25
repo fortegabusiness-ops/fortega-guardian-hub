@@ -3,6 +3,8 @@
 ## Priority commercial ad pages
 - [x] Create /commercial-cctv and /commercial-access-control with inline enquiries and the existing commercial lead goal; ad-only noindex pages preserve general service pages.
 - [x] Desktop/phone checks passed for both pages: validation, simulated failed/accepted responses, exactly one commercial lead event on success, call links and preserved service-page navigation. 21 enquiry and search-discovery tests pass; no real emails sent.
+- [x] Full activity tracking on all four ad pages (CCTV, Access Control, Virtual Guarding, Alarm): phone taps, form buttons, links leaving the page, form seen/started/fields completed/errors/failed sends/leads, scroll depth and questions opened, labelled by page and campaign. Phone taps are report-only by owner decision; not counted as Google Ads leads.
+- [ ] Confirm the new activity appears in Google Analytics and the site's own visitor data after publishing; local checks cannot show receipt.
 - [ ] Publish new pages and redirect the two ads to them — requires publication and a separate Google Ads destination update.
 
 ## Automated article pipeline (owner request 2026-12-17)

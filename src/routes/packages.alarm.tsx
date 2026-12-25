@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { z } from "zod";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Camera, CheckCircle2, DoorOpen, Phone, Radar, Router, Tablet } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { trackAlarmLeadConversion } from "@/lib/analytics";
+import { trackAdEvent } from "@/lib/ad-tracking";
 import { breadcrumbSchema, jsonLd, SITE_URL, socialMeta } from "@/lib/seo/schema";
 
 const TITLE = "Alarm Systems From $25/Month, $0 Upfront | Fortega";
@@ -55,14 +56,26 @@ function AlarmPackagePage() {
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const submit = useServerFn(submitContact);
+  const started = useRef(false);
+
+  const onFormFocus = () => {
+    if (started.current) return;
+    started.current = true;
+    trackAdEvent("alarm_package", "ad_form_start");
+    window.__lovableEvents?.track?.("project.ad_form_started", { page: "alarm_package" });
+  };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    trackAdEvent("alarm_package", "ad_form_submit_attempt");
     const result = formSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget).entries()));
     if (!result.success) {
       const errs: Record<string, string> = {};
       result.error.issues.forEach((i) => { errs[String(i.path[0])] = i.message; });
       setErrors(errs);
+      const fields = Object.keys(errs).sort().join(",");
+      trackAdEvent("alarm_package", "ad_form_validation_error", { fields });
+      window.__lovableEvents?.track?.("project.ad_form_validation_failed", { page: "alarm_package", fields });
       return;
     }
     setErrors({});
@@ -80,8 +93,12 @@ function AlarmPackagePage() {
         },
       });
       trackAlarmLeadConversion();
+      window.gtag?.("event", "generate_lead", { lead_source: "alarm_package_landing_page" });
+      window.__lovableEvents?.track?.("project.ad_lead_submitted", { page: "alarm_package" });
       setSubmitted(true);
     } catch {
+      trackAdEvent("alarm_package", "ad_form_send_error");
+      window.__lovableEvents?.track?.("project.ad_form_send_failed", { page: "alarm_package" });
       setServerError("Unable to send your request. Please try again or call 1-888-869-1679.");
     } finally {
       setSending(false);
@@ -90,7 +107,7 @@ function AlarmPackagePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-border">
+      <section data-track-area="hero" className="relative isolate overflow-hidden border-b border-border">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,oklch(0.55_0.18_252/0.2),transparent_60%)]" />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -142,7 +159,7 @@ function AlarmPackagePage() {
         </div>
       </section>
 
-      <section id="assessment" className="scroll-mt-24 border-t border-border py-20">
+      <section id="assessment" data-track-area="form" className="scroll-mt-24 border-t border-border py-20">
         <div className="mx-auto max-w-3xl px-4 md:px-8">
           <div className="rounded-2xl border border-border bg-surface p-6 md:p-10">
             <h2 className="font-display text-2xl font-bold text-foreground">Request your free assessment</h2>
@@ -156,7 +173,7 @@ function AlarmPackagePage() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="mt-8 grid gap-5 sm:grid-cols-2" noValidate>
+              <form onSubmit={onSubmit} onFocus={onFormFocus} className="mt-8 grid gap-5 sm:grid-cols-2" noValidate>
                 <Field label="Full Name" name="name" error={errors.name} />
                 <Field label="Phone" name="phone" type="tel" error={errors.phone} />
                 <Field label="Email" name="email" type="email" error={errors.email} />
