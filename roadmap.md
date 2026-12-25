@@ -5,7 +5,9 @@
 - [x] Desktop/phone checks passed for both pages: validation, simulated failed/accepted responses, exactly one commercial lead event on success, call links and preserved service-page navigation. 21 enquiry and search-discovery tests pass; no real emails sent.
 - [x] Full activity tracking on all four ad pages (CCTV, Access Control, Virtual Guarding, Alarm): phone taps, form buttons, links leaving the page, form seen/started/fields completed/errors/failed sends/leads, scroll depth and questions opened, labelled by page and campaign. Phone taps are report-only by owner decision; not counted as Google Ads leads.
 - [ ] Confirm the new activity appears in Google Analytics and the site's own visitor data after publishing; local checks cannot show receipt.
-- [ ] Publish new pages and redirect the two ads to them — requires publication and a separate Google Ads destination update.
+- [x] Owner published on 2026-12-25; the CCTV and Access Control ads now point to /commercial-cctv and /commercial-access-control.
+- [x] Google quote form ("Request a Free Quote": name, email, phone, city) added to the commercial campaign; each submission is sent to the site and emailed to info@fortega.ca. Wrong-key and malformed messages are refused; one test request was emailed from the preview.
+- [ ] Publish so the quote-form email delivery works on fortega.ca, then confirm with Google's "send test data" button or the first real submission. Until then submissions stay in Google Ads only.
 
 ## Automated article pipeline (owner request 2026-12-17)
 - [x] Twice-monthly automatic run (2nd and 16th): gathers Google Search Console and Canadian web signals, picks the best new topic, reads Canadian sources, writes and checks the article. Two full test runs completed (one from a script, one from the portal page), both held for review.
