@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
+import { trackCommercialLeadConversion } from "@/lib/analytics";
 import { virtualGuardingContactData, virtualGuardingEnquirySchema } from "@/lib/virtual-guarding";
 
 export function VirtualGuardingForm() {
@@ -14,6 +15,7 @@ export function VirtualGuardingForm() {
     mutationFn: submit,
     onSuccess: () => {
       window.gtag?.("event", "generate_lead", { lead_source: "virtual_guarding_landing_page" });
+      trackCommercialLeadConversion();
     },
   });
 

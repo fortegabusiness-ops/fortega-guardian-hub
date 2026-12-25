@@ -9,6 +9,8 @@ const measurementId = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_AP
 // "Alarm package assessment request" lead conversion.
 export const GOOGLE_ADS_ID = "AW-18534266502";
 export const ALARM_LEAD_SEND_TO = "AW-18534266502/VCTGCLiru7wdEIbt6YVF";
+// "Commercial quote request" lead conversion: Contact and Virtual Guarding forms.
+export const COMMERCIAL_LEAD_SEND_TO = "AW-18534266502/F2EBCNGl4NQdEIbt6YVF";
 
 declare global {
   interface Window {
@@ -48,6 +50,11 @@ export function trackAlarmLeadConversion(): void {
     value: 0,
     currency: "CAD",
   });
+}
+
+export function trackCommercialLeadConversion(): void {
+  if (typeof window === "undefined" || !window.gtag) return;
+  window.gtag("event", "conversion", { send_to: COMMERCIAL_LEAD_SEND_TO });
 }
 
 export function trackPageView(path: string): void {

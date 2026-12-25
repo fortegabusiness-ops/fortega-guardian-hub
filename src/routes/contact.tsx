@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Mail, Phone, MapPin, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
+import { trackCommercialLeadConversion } from "@/lib/analytics";
 import { breadcrumbSchema, jsonLd, SITE_URL, socialMeta } from "@/lib/seo/schema";
 
 export const Route = createFileRoute("/contact")({
@@ -80,6 +81,7 @@ function ContactPage() {
     setSending(true);
     try {
       await submit({ data: result.data });
+      trackCommercialLeadConversion();
       setSubmitted(true);
     } catch {
       setServerError("Unable to send your request. Please try again or call 1-888-869-1679.");
