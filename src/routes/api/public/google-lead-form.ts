@@ -44,7 +44,7 @@ export const Route = createFileRoute("/api/public/google-lead-form")({
         try {
           const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
           const result = await sendTemplateEmail("google-lead-notification", RECIPIENT, {
-            templateData: { name: lead.name, email: lead.email, phone: lead.phone, city: lead.city, isTest: lead.isTest },
+            templateData: { name: lead.name, email: lead.email, phone: lead.phone, city: lead.city, isTest: lead.isTest, campaignName: lead.campaignName, adGroupName: lead.adGroupName, campaignId: lead.campaignId, adGroupId: lead.adGroupId },
             idempotencyKey: messageId,
             ...(lead.email ? { replyTo: lead.email } : {}),
           });

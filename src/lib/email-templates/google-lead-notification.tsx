@@ -8,9 +8,13 @@ interface Props {
   phone?: string
   city?: string
   isTest?: boolean
+  campaignName?: string
+  adGroupName?: string
+  campaignId?: string
+  adGroupId?: string
 }
 
-const GoogleLeadNotification = ({ name, email, phone, city, isTest }: Props) => (
+const GoogleLeadNotification = ({ name, email, phone, city, isTest, campaignName, adGroupName, campaignId, adGroupId }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>New quote request from your Google ad{name ? ` — ${name}` : ''}</Preview>
@@ -18,6 +22,9 @@ const GoogleLeadNotification = ({ name, email, phone, city, isTest }: Props) => 
       <Container style={container}>
         <Heading style={heading}>{isTest ? 'TEST — ' : ''}New Quote Request from Google Ad</Heading>
         <Text style={note}>Sent through the "Request a Free Quote" form shown inside your Google Search ad.</Text>
+        <Text style={row}><strong>Campaign:</strong> {campaignName || 'Not provided by Google'}</Text>
+        <Text style={row}><strong>Ad group / service:</strong> {adGroupName || 'Not provided by Google'}</Text>
+        <Text style={note}>Google campaign ID: {campaignId || '—'} · Ad group ID: {adGroupId || '—'}</Text>
         <Text style={row}><strong>Name:</strong> {name || '—'}</Text>
         <Text style={row}><strong>Email:</strong> {email || '—'}</Text>
         <Text style={row}><strong>Phone:</strong> {phone || '—'}</Text>
@@ -30,7 +37,7 @@ const GoogleLeadNotification = ({ name, email, phone, city, isTest }: Props) => 
 export const template = {
   component: GoogleLeadNotification,
   subject: (data: Record<string, any>) =>
-    `${data?.isTest ? 'TEST: ' : ''}New Google ad quote request from ${data?.name || 'a searcher'}`,
+    `${data?.isTest ? 'TEST: ' : ''}New Google ad quote request — ${data?.adGroupName || data?.campaignName || 'Source not provided'} — ${data?.name || 'a searcher'}`,
   displayName: 'Google ad quote form notification',
   previewData: {
     name: 'Jane Doe',
@@ -38,6 +45,10 @@ export const template = {
     phone: '416-555-0100',
     city: 'Toronto',
     isTest: false,
+    campaignName: 'Commercial Security Systems',
+    adGroupName: 'Commercial CCTV',
+    campaignId: '24609646760',
+    adGroupId: '202390765829',
   },
   to: 'info@fortega.ca',
 } satisfies TemplateEntry
