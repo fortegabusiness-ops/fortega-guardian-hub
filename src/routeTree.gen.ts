@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthDotmdRouteImport } from './routes/auth[.]md'
+import { Route as CommercialAccessControlRouteImport } from './routes/commercial-access-control'
+import { Route as CommercialCctvRouteImport } from './routes/commercial-cctv'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -77,6 +79,16 @@ const AboutRoute = AboutRouteImport.update({
 const AuthDotmdRoute = AuthDotmdRouteImport.update({
   id: '/auth.md',
   path: '/auth.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommercialAccessControlRoute = CommercialAccessControlRouteImport.update({
+  id: '/commercial-access-control',
+  path: '/commercial-access-control',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommercialCctvRoute = CommercialCctvRouteImport.update({
+  id: '/commercial-cctv',
+  path: '/commercial-cctv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -328,6 +340,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth.md': typeof AuthDotmdRoute
+  '/commercial-access-control': typeof CommercialAccessControlRoute
+  '/commercial-cctv': typeof CommercialCctvRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRouteWithChildren
@@ -379,6 +393,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth.md': typeof AuthDotmdRoute
+  '/commercial-access-control': typeof CommercialAccessControlRoute
+  '/commercial-cctv': typeof CommercialCctvRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap-communities.xml': typeof SitemapCommunitiesDotxmlRoute
@@ -429,6 +445,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth.md': typeof AuthDotmdRoute
+  '/commercial-access-control': typeof CommercialAccessControlRoute
+  '/commercial-cctv': typeof CommercialCctvRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRouteWithChildren
@@ -482,6 +500,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth.md'
+    | '/commercial-access-control'
+    | '/commercial-cctv'
     | '/contact'
     | '/privacy'
     | '/services'
@@ -533,6 +553,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/auth.md'
+    | '/commercial-access-control'
+    | '/commercial-cctv'
     | '/contact'
     | '/privacy'
     | '/sitemap-communities.xml'
@@ -582,6 +604,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/auth.md'
+    | '/commercial-access-control'
+    | '/commercial-cctv'
     | '/contact'
     | '/privacy'
     | '/services'
@@ -635,6 +659,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthDotmdRoute: typeof AuthDotmdRoute
+  CommercialAccessControlRoute: typeof CommercialAccessControlRoute
+  CommercialCctvRoute: typeof CommercialCctvRoute
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRouteWithChildren
@@ -701,6 +727,20 @@ declare module '@tanstack/react-router' {
       path: '/auth.md'
       fullPath: '/auth.md'
       preLoaderRoute: typeof AuthDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commercial-access-control': {
+      id: '/commercial-access-control'
+      path: '/commercial-access-control'
+      fullPath: '/commercial-access-control'
+      preLoaderRoute: typeof CommercialAccessControlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commercial-cctv': {
+      id: '/commercial-cctv'
+      path: '/commercial-cctv'
+      fullPath: '/commercial-cctv'
+      preLoaderRoute: typeof CommercialCctvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -1092,6 +1132,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthDotmdRoute: AuthDotmdRoute,
+  CommercialAccessControlRoute: CommercialAccessControlRoute,
+  CommercialCctvRoute: CommercialCctvRoute,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRouteWithChildren,

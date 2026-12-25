@@ -1,5 +1,10 @@
 # Fortega SEO roadmap
 
+## Priority commercial ad pages
+- [x] Create /commercial-cctv and /commercial-access-control with inline enquiries and the existing commercial lead goal; ad-only noindex pages preserve general service pages.
+- [x] Desktop/phone checks passed for both pages: validation, simulated failed/accepted responses, exactly one commercial lead event on success, call links and preserved service-page navigation. 21 enquiry and search-discovery tests pass; no real emails sent.
+- [ ] Publish new pages and redirect the two ads to them — requires publication and a separate Google Ads destination update.
+
 ## Automated article pipeline (owner request 2026-12-17)
 - [x] Twice-monthly automatic run (2nd and 16th): gathers Google Search Console and Canadian web signals, picks the best new topic, reads Canadian sources, writes and checks the article. Two full test runs completed (one from a script, one from the portal page), both held for review.
 - [x] Publishes automatically only when every check passes, including figures matched word for word to sources and three on-topic sources; otherwise holds the draft. Preview-address runs never publish. Rules covered by tests.

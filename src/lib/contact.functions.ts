@@ -13,6 +13,7 @@ export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
     let messageId: string | undefined;
+    let notificationAccepted = false;
     const RECIPIENT = "info@fortega.ca";
 
     try {
@@ -38,6 +39,7 @@ export const submitContact = createServerFn({ method: "POST" })
         status: result.sent ? "sent" : "suppressed",
       });
       if (logError) console.error("Failed to record contact email log", { code: logError.code, message: logError.message });
+      notificationAccepted = result.sent;
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : String(error);
       console.error("Contact submission failed", { messageId, message: errorMsg });
@@ -57,5 +59,8 @@ export const submitContact = createServerFn({ method: "POST" })
       throw new Error("Unable to send your request. Please try again or call 1-888-869-1679.");
     }
 
+    if (!notificationAccepted) {
+      throw new Error("Unable to send your request. Please try again or call 1-888-869-1679.");
+    }
     return { ok: true };
   });

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
 
 let setupFails = false;
 let sendFails = false;
+let sendSuppressed = false;
 let logFails = false;
 const inserted: Record<string, unknown>[] = [];
 const safeMessage = "Unable to send your request. Please try again or call 1-888-869-1679.";
@@ -30,7 +31,7 @@ mock.module("@/integrations/supabase/client.server", () => ({
 mock.module("@/lib/email-templates/send-email", () => ({
   sendTemplateEmail: async () => {
     if (sendFails) throw new Error("LOVABLE_API_KEY is not configured");
-    return { sent: true };
+    return { sent: !sendSuppressed };
   },
 }));
 
@@ -41,7 +42,7 @@ let consoleError: ReturnType<typeof mock>;
 let originalConsoleError: typeof console.error;
 
 beforeEach(() => {
-  setupFails = sendFails = logFails = false;
+  setupFails = sendFails = sendSuppressed = logFails = false;
   inserted.length = 0;
   originalConsoleError = console.error;
   consoleError = mock(() => {});
@@ -50,6 +51,19 @@ beforeEach(() => {
 afterEach(() => { console.error = originalConsoleError; });
 
 describe("contact error confidentiality", () => {
+  for (const service of ["Other", "Alarm Package", "Virtual Guarding / Guard Alternative", "CCTV & Video Surveillance", "Access Control Systems"]) {
+    test(`${service}: accepted sends succeed, suppressed and thrown sends do not`, async () => {
+      const request = { ...data, service };
+      expect(await invoke({ data: request })).toEqual({ ok: true });
+      sendSuppressed = true;
+      await expect(invoke({ data: request })).rejects.toThrow(safeMessage);
+      expect(inserted[1].status).toBe("suppressed");
+      sendSuppressed = false;
+      sendFails = true;
+      await expect(invoke({ data: request })).rejects.toThrow(safeMessage);
+      expect(inserted[2].status).toBe("failed");
+    });
+  }
   test("successful requests still send and record success", async () => {
     expect(await invoke({ data })).toEqual({ ok: true });
     expect(inserted[0].status).toBe("sent");

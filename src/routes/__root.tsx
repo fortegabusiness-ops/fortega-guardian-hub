@@ -134,6 +134,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
+  const focusedAdPage = location.pathname === "/commercial-cctv" || location.pathname === "/commercial-access-control";
 
   useEffect(() => {
     initAnalytics();
@@ -147,11 +148,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
         <WebMcpProvider />
-        <SiteHeader />
-        <main className="flex-1 pt-16 md:pt-20">
+        {!focusedAdPage && <SiteHeader />}
+        <main className={focusedAdPage ? "flex-1" : "flex-1 pt-16 md:pt-20"}>
           <Outlet />
         </main>
-        <SiteFooter />
+        {!focusedAdPage && <SiteFooter />}
       </div>
     </QueryClientProvider>
   );

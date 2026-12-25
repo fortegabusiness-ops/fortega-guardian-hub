@@ -1,5 +1,7 @@
 # Project rules
 
+- Dedicated commercial ad pages keep their own minimal header and footer, selected only for their exact paths in the root layout; this isolates ad-focused navigation from general service pages.
+
 - Keep all public discovery URLs in the shared sitemap inventory, used by existing split XML handlers and the generated AI-readable directory; include the owner-authorized community-service inventory at its primary /locations addresses without importing private research. Emit lastmod only from page-specific recorded content revisions, never group or build-date fallbacks.
 
 - Location expansion uses a reviewed draft stage before changing public eligibility; this prevents research drafts from silently restoring deleted URLs.
