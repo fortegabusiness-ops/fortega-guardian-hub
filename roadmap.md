@@ -9,6 +9,10 @@
 - [x] Google quote form ("Request a Free Quote": name, email, phone, city) added to the commercial campaign; each submission is sent to the site and emailed to info@fortega.ca. Wrong-key and malformed messages are refused; one test request was emailed from the preview.
 - [ ] Publish so the quote-form email delivery works on fortega.ca, then confirm with Google's "send test data" button or the first real submission. Until then submissions stay in Google Ads only.
 
+- [x] Shorter Virtual Guarding form (name plus phone or email; city and property optional), larger text on phones, jump to the first mistake, errors clear while typing, confirmation scrolled into view; the last three also on CCTV and Access Control. Phone taps recorded in the site's own visitor data. Checked on phone and desktop; one marked phone-only test was sent from the preview.
+- [ ] Publish the form changes (owner), then compare form starts, errors, leads and phone taps after about a week.
+- [ ] Decide how to give CCTV and Access Control a share of the CAD $15/day budget; Virtual Guarding took 99% on Dec 25-28 (awaits owner).
+
 ## Automated article pipeline (owner request 2026-12-17)
 - [x] Twice-monthly automatic run (2nd and 16th): gathers Google Search Console and Canadian web signals, picks the best new topic, reads Canadian sources, writes and checks the article. Two full test runs completed (one from a script, one from the portal page), both held for review.
 - [x] Publishes automatically only when every check passes, including figures matched word for word to sources and three on-topic sources; otherwise holds the draft. Preview-address runs never publish. Rules covered by tests.

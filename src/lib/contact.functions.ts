@@ -1,16 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
-
-const schema = z.object({
-  name: z.string().trim().min(1).max(100),
-  email: z.string().trim().email().max(255),
-  phone: z.string().trim().min(7).max(30),
-  service: z.string().min(1).max(120),
-  message: z.string().trim().min(10).max(1500),
-});
+import { contactRequestSchema } from "./contact-schema";
 
 export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => schema.parse(data))
+  .inputValidator((data: unknown) => contactRequestSchema.parse(data))
   .handler(async ({ data }) => {
     let messageId: string | undefined;
     let notificationAccepted = false;
@@ -29,7 +21,7 @@ export const submitContact = createServerFn({ method: "POST" })
           message: data.message,
         },
         idempotencyKey: messageId,
-        replyTo: data.email,
+        ...(data.email ? { replyTo: data.email } : {}),
       });
 
       const { error: logError } = await supabaseAdmin.from("email_send_log").insert({

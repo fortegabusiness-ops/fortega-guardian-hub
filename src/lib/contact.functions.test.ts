@@ -6,6 +6,7 @@ let sendFails = false;
 let sendSuppressed = false;
 let logFails = false;
 const inserted: Record<string, unknown>[] = [];
+const sentOptions: Record<string, unknown>[] = [];
 const safeMessage = "Unable to send your request. Please try again or call 1-888-869-1679.";
 
 mock.module("@tanstack/react-start", () => ({
@@ -29,7 +30,8 @@ mock.module("@/integrations/supabase/client.server", () => ({
   },
 }));
 mock.module("@/lib/email-templates/send-email", () => ({
-  sendTemplateEmail: async () => {
+  sendTemplateEmail: async (_template: string, _to: string, options: Record<string, unknown>) => {
+    sentOptions.push(options);
     if (sendFails) throw new Error("LOVABLE_API_KEY is not configured");
     return { sent: !sendSuppressed };
   },
@@ -44,6 +46,7 @@ let originalConsoleError: typeof console.error;
 beforeEach(() => {
   setupFails = sendFails = sendSuppressed = logFails = false;
   inserted.length = 0;
+  sentOptions.length = 0;
   originalConsoleError = console.error;
   consoleError = mock(() => {});
   console.error = consoleError;
@@ -67,6 +70,12 @@ describe("contact error confidentiality", () => {
   test("successful requests still send and record success", async () => {
     expect(await invoke({ data })).toEqual({ ok: true });
     expect(inserted[0].status).toBe("sent");
+  });
+  test("replies go to the visitor's email, and phone-only requests still send", async () => {
+    await invoke({ data });
+    expect(sentOptions[0]?.["replyTo"]).toBe("test@example.com");
+    expect(await invoke({ data: { ...data, email: "" } })).toEqual({ ok: true });
+    expect("replyTo" in (sentOptions[1] ?? {})).toBe(false);
   });
   test("missing configuration is contained including failed failure logging", async () => {
     setupFails = true;

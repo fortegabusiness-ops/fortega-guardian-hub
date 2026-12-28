@@ -50,6 +50,7 @@ export function useAdPageTracking(pathname: string): void {
       if (action.event === "ad_cta_click") trackAdEvent(page, action.event, { placement, target: action.target });
       else if (action.event === "ad_link_click") trackAdEvent(page, action.event, { placement, destination: action.destination });
       else trackAdEvent(page, action.event, { placement });
+      if (action.event === "ad_call_click") window.__lovableEvents?.track?.("project.ad_phone_tapped", { page, placement });
     };
 
     const onFieldDone = (event: Event) => {

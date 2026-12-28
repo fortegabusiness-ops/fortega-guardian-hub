@@ -109,6 +109,45 @@
         ],
         "type": "object"
       }
+    },
+    "project.ad_phone_tapped": {
+      "event_schema_version": 1,
+      "description": "A visitor tapped the phone number on an ad landing page. Reporting only; it does not show whether the call connected.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "enum": [
+              "commercial_cctv",
+              "commercial_access_control",
+              "virtual_guarding",
+              "alarm_package"
+            ],
+            "type": "string"
+          },
+          "placement": {
+            "enum": [
+              "header",
+              "hero",
+              "form",
+              "faq",
+              "closing",
+              "footer",
+              "page"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "placement"
+        ],
+        "type": "object"
+      }
     }
   }
 }

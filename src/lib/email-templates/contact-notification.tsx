@@ -18,8 +18,8 @@ const ContactNotification = ({ name, email, phone, service, message }: Props) =>
       <Container style={container}>
         <Heading style={heading}>New Contact Request</Heading>
         <Text style={row}><strong>Name:</strong> {name || '—'}</Text>
-        <Text style={row}><strong>Email:</strong> {email || '—'}</Text>
-        <Text style={row}><strong>Phone:</strong> {phone || '—'}</Text>
+        <Text style={row}><strong>Email:</strong> {email || 'Not provided'}</Text>
+        <Text style={row}><strong>Phone:</strong> {phone || 'Not provided'}</Text>
         <Text style={row}><strong>Service:</strong> {service || '—'}</Text>
         <Text style={row}><strong>Message:</strong></Text>
         <Text style={messageStyle}>{message || '—'}</Text>
