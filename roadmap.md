@@ -7,6 +7,7 @@
 - [ ] Confirm the new activity appears in Google Analytics and the site's own visitor data after publishing; local checks cannot show receipt.
 - [x] Owner published on 2026-12-25; the CCTV and Access Control ads now point to /commercial-cctv and /commercial-access-control.
 - [x] Google quote form ("Request a Free Quote": name, email, phone, city) added to the commercial campaign; each submission is sent to the site and emailed to info@fortega.ca. Wrong-key and malformed messages are refused; one test request was emailed from the preview.
+- [ ] Remove City from the Google Ads quote form only; website forms stay unchanged. Verify the shared form remains attached to both campaigns and test a submission without a city.
 - [ ] Publish so the quote-form email delivery works on fortega.ca, then confirm with Google's "send test data" button or the first real submission. Until then submissions stay in Google Ads only.
 
 - [x] Shorter Virtual Guarding form (name plus phone or email; city and property optional), larger text on phones, jump to the first mistake, errors clear while typing, confirmation scrolled into view; the last three also on CCTV and Access Control. Phone taps recorded in the site's own visitor data. Checked on phone and desktop; one marked phone-only test was sent from the preview.
